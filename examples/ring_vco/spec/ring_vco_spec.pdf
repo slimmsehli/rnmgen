@@ -1,0 +1,142 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3339 >>
+stream
+BT
+/F2 16 Tf
+1 0 0 1 54 750 Tm
+(RING_VCO IP SPECIFICATION - REV 1.0) Tj
+/F1 11 Tf
+1 0 0 1 54 725 Tm
+(5-Stage Current-Starved CMOS Ring Oscillator VCO \(PLL Building Block\)) Tj
+/F1 8 Tf
+1 0 0 1 54 708 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 54 695 Tm
+(1. OVERVIEW) Tj
+/F1 10 Tf
+1 0 0 1 54 676 Tm
+(The ring_vco block is a 5-stage current-starved CMOS ring oscillator intended for) Tj
+/F1 10 Tf
+1 0 0 1 54 660 Tm
+(mixed-signal PLL integration in a 1.8V CMOS process. It provides rail-to-rail buffered) Tj
+/F1 10 Tf
+1 0 0 1 54 644 Tm
+(clock output \(vout\) whose oscillation frequency is controlled by analog voltage vctrl) Tj
+/F1 10 Tf
+1 0 0 1 54 628 Tm
+(and gated cleanly by digital enable input en.) Tj
+/F1 8 Tf
+1 0 0 1 54 612 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 54 599 Tm
+(2. PIN INTERFACE \(SPICE subckt: ring_vco vctrl en vout vdd vss\)) Tj
+/F1 9 Tf
+1 0 0 1 54 580 Tm
+(  vctrl | Analog Input  | Real \(V\) | 0.0V - 1.8V | Frequency control voltage) Tj
+/F1 9 Tf
+1 0 0 1 54 565 Tm
+(  en    | Digital Input | Real/Log | 0.0V / 1.8V | Active-high enable \(Vth = 0.9V\)) Tj
+/F1 9 Tf
+1 0 0 1 54 550 Tm
+(  vout  | Mixed Output  | Real \(V\) | 0.0V - 1.8V | Buffered clock output \(0 to VDD\)) Tj
+/F1 9 Tf
+1 0 0 1 54 535 Tm
+(  vdd   | Power Supply  | Real \(V\) | 1.8V nom    | Analog supply rail) Tj
+/F1 9 Tf
+1 0 0 1 54 520 Tm
+(  vss   | Ground        | Real \(V\) | 0.0V        | Ground reference) Tj
+/F1 8 Tf
+1 0 0 1 54 505 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 54 492 Tm
+(3. ELECTRICAL & FUNCTIONAL CHARACTERISTICS \(VDD = 1.8V, T = 27C\)) Tj
+/F1 9 Tf
+1 0 0 1 54 473 Tm
+(  Nominal Supply Voltage \(VDD\)       : 1.8 V) Tj
+/F1 9 Tf
+1 0 0 1 54 458 Tm
+(  Control Voltage Active Range       : 0.60 V to 1.60 V) Tj
+/F1 9 Tf
+1 0 0 1 54 443 Tm
+(  Sub-Threshold Cutoff Region        : Vctrl <= 0.45 V \(oscillation halted, vout = 0V\)) Tj
+/F1 9 Tf
+1 0 0 1 54 428 Tm
+(  Tuning Frequency Range             : ~35 MHz \(@0.7V\) to ~171 MHz \(@1.6V\)) Tj
+/F1 9 Tf
+1 0 0 1 54 413 Tm
+(  Nominal Center Frequency \(@1.0V\)   : ~117 MHz) Tj
+/F1 9 Tf
+1 0 0 1 54 398 Tm
+(  Output Duty Cycle                  : 50% +/- 4%) Tj
+/F1 9 Tf
+1 0 0 1 54 383 Tm
+(  Output Voltage Swing               : 0.0 V \(LOW\) to VDD \(HIGH\)) Tj
+/F1 9 Tf
+1 0 0 1 54 368 Tm
+(  Disabled State \(en < 0.9V\)         : Oscillation halted cleanly, vout = 0.0 V) Tj
+/F1 9 Tf
+1 0 0 1 54 353 Tm
+(  Control Input Bandwidth            : Internal RC pole \(~0.4 ns\) on bias node) Tj
+/F1 9 Tf
+1 0 0 1 54 338 Tm
+(  Dynamic Frequency Stepping         : Phase-continuous transitions on Vctrl steps) Tj
+/F1 8 Tf
+1 0 0 1 54 323 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 54 310 Tm
+(4. RNM VERIFICATION ACCEPTANCE CRITERIA \(SPICE vs Digital SV-RNM\)) Tj
+/F1 9 Tf
+1 0 0 1 54 291 Tm
+(  [C1] Disabled Steady-State Error   : |Vout_rnm - Vout_spice| <= 50 mV, no glitches) Tj
+/F1 9 Tf
+1 0 0 1 54 276 Tm
+(  [C2] Active Frequency Accuracy     : |f_rnm - f_spice| / f_spice <= 2.0% across Vctrl) Tj
+/F1 9 Tf
+1 0 0 1 54 261 Tm
+(  [C3] Duty Cycle Accuracy           : |duty_rnm - duty_spice| <= 4.0%) Tj
+/F1 9 Tf
+1 0 0 1 54 246 Tm
+(  [C4] Cutoff Behavior               : No oscillation when Vctrl <= 0.45V) Tj
+/F1 9 Tf
+1 0 0 1 54 231 Tm
+(  [C5] Portability Requirement       : Must compile under Verilator \(real\) and map to) Tj
+/F1 9 Tf
+1 0 0 1 54 216 Tm
+(                                       IEEE 1800 nettype / wreal via rnm_macros.svh.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000319 00000 n 
+0000000394 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3784
+%%EOF

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-rnm-flow"
+version = "0.1.0"
+description = "Portable agentic pipeline for Real Number Model (RNM) generation and SPICE-vs-digital validation"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+plots = ["matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rnm-flow = "rnm_flow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

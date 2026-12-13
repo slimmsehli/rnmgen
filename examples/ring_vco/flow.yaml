@@ -1,0 +1,111 @@
+block_name: ring_vco
+
+spec: spec/ring_vco_spec.pdf
+spice_netlist: spice/ring_vco.sp
+rnm_model: rnm/rnm_ring_vco.sv
+rnm_common_dir: ../../rnm_common
+work_dir: work
+
+analog_simulator:
+  backend: ngspice
+
+digital_simulator:
+  backend: verilator
+  dialect: real   # Portable options: real (Verilator), nettype (IEEE 1800 SV-RNM), wreal
+
+tests:
+  - name: enable_startup
+    description: "Enable startup, steady-state oscillation at Vctrl=1.0V, and clean power-down"
+    spice_tb: spice/tb_enable_startup.sp
+    rnm_tb: tb/tb_enable_startup.sv
+    signals: [vctrl, en, vout]
+    t_stop: 600.0e-9
+    dt: 0.25e-9
+    params:
+      VCTRL: 1.0
+    checks:
+      - signal: vout
+        mode: steady_state
+        t_start: 5.0e-9
+        t_end: 45.0e-9
+        max_abs_err: 0.05
+        expect_oscillating: false
+      - signal: vout
+        mode: frequency
+        t_start: 80.0e-9
+        t_end: 440.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+      - signal: vout
+        mode: steady_state
+        t_start: 470.0e-9
+        t_end: 590.0e-9
+        max_abs_err: 0.05
+        expect_oscillating: false
+
+  - name: vctrl_sweep
+    description: "Four-step Vctrl tuning curve staircase (0.7V -> 1.0V -> 1.3V -> 1.6V)"
+    spice_tb: spice/tb_vctrl_sweep.sp
+    rnm_tb: tb/tb_vctrl_sweep.sv
+    signals: [vctrl, en, vout]
+    t_stop: 1000.0e-9
+    dt: 0.25e-9
+    checks:
+      - signal: vout
+        mode: frequency
+        t_start: 40.0e-9
+        t_end: 240.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+      - signal: vout
+        mode: frequency
+        t_start: 270.0e-9
+        t_end: 490.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+      - signal: vout
+        mode: frequency
+        t_start: 520.0e-9
+        t_end: 740.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+      - signal: vout
+        mode: frequency
+        t_start: 770.0e-9
+        t_end: 990.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+
+  - name: cutoff_behavior
+    description: "Sub-threshold Vctrl dead-zone (0.35V) followed by active turn-on at 1.2V"
+    spice_tb: spice/tb_cutoff.sp
+    rnm_tb: tb/tb_cutoff.sv
+    signals: [vctrl, en, vout]
+    t_stop: 500.0e-9
+    dt: 0.25e-9
+    checks:
+      - signal: vout
+        mode: frequency
+        t_start: 20.0e-9
+        t_end: 190.0e-9
+        expect_oscillating: false
+        threshold_hi: 1.0
+        threshold_lo: 0.8
+      - signal: vout
+        mode: frequency
+        t_start: 230.0e-9
+        t_end: 490.0e-9
+        max_freq_err_pct: 2.0
+        max_duty_err_pct: 4.0
+        threshold_hi: 1.0
+        threshold_lo: 0.8
