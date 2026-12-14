@@ -27,9 +27,17 @@ examples/my_block/
     └── tb_case1.sv        # Matching digital SV testbench accepting +OUT_CSV=<path>
 ```
 
-### Step 2 — Configure `flow.yaml`
+### Step 2 — Auto-Generate `flow.yaml` (and Tweak If Needed)
 
-Define the inputs, simulator backends, test cases, and acceptance checks:
+Instead of writing `flow.yaml` by hand from scratch, run `rnm-flow init` on your block directory (or pass `--spice` and `--spec` explicitly):
+
+```bash
+PYTHONPATH=src python3 -m rnm_flow init examples/my_block
+# Or explicitly:
+# PYTHONPATH=src python3 -m rnm_flow init --spice path/to/my_block.sp --spec path/to/spec.md --out examples/my_block/flow.yaml
+```
+
+`rnm-flow init` automatically parses your SPICE `.subckt` ports, classifies inputs/enables/select buses/outputs/grounds, inspects the spec for block archetype (`regulator`, `oscillator`, `mixed_digital`, `generic_analog`) and tolerance hints, and writes a commented starter `flow.yaml` ready for you (or your agent) to review and tweak:
 
 ```yaml
 block_name: my_block

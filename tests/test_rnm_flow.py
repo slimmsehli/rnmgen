@@ -9,6 +9,7 @@ import numpy as np
 
 from rnm_flow.compare import compare_test_case
 from rnm_flow.config import MetricTolerance, TestCaseConfig, load_flow_config
+from rnm_flow.init_flow import generate_flow_yaml
 from rnm_flow.plot import render_waveform_comparison_svg
 from rnm_flow.simulators import list_simulators
 from rnm_flow.spec_parser import extract_spec_text, parse_spice_netlist
@@ -131,6 +132,26 @@ class TestConfigAndSpecParsers(unittest.TestCase):
         d_sim = get_digital_simulator(SimulatorConfig(backend="rnm_flow.simulators.verilator:VerilatorAdapter"))
         self.assertEqual(a_sim.name, "ngspice")
         self.assertEqual(d_sim.name, "verilator")
+
+    def test_init_flow_auto_generation(self) -> None:
+        ldo_dir = REPO_ROOT / "examples" / "ldo"
+        vco_dir = REPO_ROOT / "examples" / "ring_vco"
+        with tempfile.TemporaryDirectory() as td:
+            ldo_out = Path(td) / "ldo_flow.yaml"
+            res_ldo = generate_flow_yaml(target_dir=ldo_dir, out_path=ldo_out)
+            self.assertEqual(res_ldo["block_name"], "ldo")
+            self.assertEqual(res_ldo["detected_archetype"], "regulator")
+            self.assertIn("vsel_sweep", res_ldo["generated_tests"])
+            cfg_ldo = load_flow_config(ldo_out)
+            self.assertEqual(cfg_ldo.block_name, "ldo")
+            self.assertGreaterEqual(len(cfg_ldo.tests), 4)
+
+            vco_out = Path(td) / "vco_flow.yaml"
+            res_vco = generate_flow_yaml(target_dir=vco_dir, out_path=vco_out)
+            self.assertEqual(res_vco["block_name"], "ring_vco")
+            self.assertEqual(res_vco["detected_archetype"], "oscillator")
+            cfg_vco = load_flow_config(vco_out)
+            self.assertEqual(cfg_vco.block_name, "ring_vco")
 
 
 if __name__ == "__main__":

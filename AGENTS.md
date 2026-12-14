@@ -9,7 +9,8 @@ Any coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, etc.) sho
 Execute the stages in order, reading the corresponding `SKILL.md` before starting each stage:
 
 1. **Intake (`skills/rnm-intake/SKILL.md`)**
-   - Run `rnm-flow inspect <flow.yaml>` to parse the PDF specification and SPICE subcircuit/ports/parameters.
+   - If `flow.yaml` does not exist yet, run `rnm-flow init <block_dir>` to auto-generate a starter `flow.yaml` from the SPICE netlist and spec, then tweak any missing windows/checks.
+   - Run `rnm-flow inspect <flow.yaml>` to parse the specification and SPICE subcircuit/ports/parameters.
    - Produce a pin map, operating modes, and acceptance tolerances.
 2. **SPICE Golden Characterization (`skills/spice-golden/SKILL.md`)**
    - Run `rnm-flow run-spice <flow.yaml>` to execute the configured analog simulator (`ngspice` by default) and generate golden CSV waveforms under `work/spice/`.
@@ -34,6 +35,7 @@ PYTHONPATH=src python3 -m rnm_flow <subcommand> ...
 
 Key subcommands:
 - `list-simulators` — check registered analog/digital adapters and local availability
+- `init <block_dir> [--spice FILE] [--spec FILE]` — auto-generate a starter `flow.yaml` from SPICE + spec
 - `inspect <flow.yaml>` — parse spec + SPICE netlist
 - `run-spice <flow.yaml> [--case NAME]` — run analog reference simulation
 - `run-rnm <flow.yaml> [--case NAME]` — compile & run SV-RNM simulation

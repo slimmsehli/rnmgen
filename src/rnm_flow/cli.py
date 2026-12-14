@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional
 
 from .compare import compare_test_case
 from .config import FlowConfig, TestCaseConfig, load_flow_config
+from .init_flow import generate_flow_yaml
 from .plot import render_waveform_comparison_svg
 from .simulators import get_analog_simulator, get_digital_simulator, list_simulators
 from .spec_parser import extract_spec_text, parse_spice_netlist
@@ -25,6 +26,18 @@ def _select_tests(flow: FlowConfig, case_name: Optional[str]) -> List[TestCaseCo
 
 def cmd_list_simulators(_args: argparse.Namespace) -> int:
     print(json.dumps(list_simulators(), indent=2))
+    return 0
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    summary = generate_flow_yaml(
+        target_dir=args.dir,
+        spice_path=args.spice,
+        spec_path=args.spec,
+        out_path=args.out,
+        overwrite=args.force,
+    )
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -240,6 +253,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_list = sub.add_parser("list-simulators", help="List registered analog and digital simulator adapters")
     sp_list.set_defaults(func=cmd_list_simulators)
+
+    sp_init = sub.add_parser("init", help="Auto-generate a starter flow.yaml from a SPICE netlist and spec")
+    sp_init.add_argument("dir", nargs="?", help="Block directory containing spice/ and spec/ (optional if --spice is given)")
+    sp_init.add_argument("--spice", help="Path to SPICE netlist (.sp/.cir)")
+    sp_init.add_argument("--spec", help="Path to analog specification (.pdf/.md/.txt)")
+    sp_init.add_argument("--out", help="Output path for generated flow.yaml (default: <dir>/flow.yaml)")
+    sp_init.add_argument("--force", action="store_true", help="Overwrite existing flow.yaml if present")
+    sp_init.set_defaults(func=cmd_init)
 
     sp_insp = sub.add_parser("inspect", help="Parse PDF/text spec and SPICE netlist into structured JSON")
     sp_insp.add_argument("config", help="Path to flow.yaml")

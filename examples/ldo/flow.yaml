@@ -1,0 +1,126 @@
+# Auto-generated starter flow.yaml for 'ldo' via `rnm-flow init`
+# Source SPICE : spice/ldo.sp (.subckt ldo vin en vsel2 vsel1 vsel0 vout vss)
+# Source Spec  : spec/ldo_spec.md
+# Detected Type: regulator
+#
+# Review and refine testbench paths, time windows, and tolerances as needed.
+
+block_name: ldo
+spec: spec/ldo_spec.md
+spice_netlist: spice/ldo.sp
+rnm_model: rnm/rnm_ldo.sv
+rnm_common_dir: ../../rnm_common
+work_dir: work
+analog_simulator:
+  backend: ngspice
+digital_simulator:
+  backend: verilator
+  dialect: real
+metadata:
+  detected_archetype: regulator
+  subckt_ports:
+  - vin
+  - en
+  - vsel2
+  - vsel1
+  - vsel0
+  - vout
+  - vss
+  port_classification:
+    inputs:
+    - vin
+    enables:
+    - en
+    selects:
+    - vsel2
+    - vsel1
+    - vsel0
+    outputs:
+    - vout
+    supplies: []
+    grounds:
+    - vss
+tests:
+- name: vsel_sweep
+  description: Programmable output voltage code sweep across select bus
+  spice_tb: spice/tb_vsel_sweep.sp
+  rnm_tb: tb/tb_vsel_sweep.sv
+  signals:
+  - vin
+  - en
+  - vsel2
+  - vsel1
+  - vsel0
+  - vout
+  t_stop: 0.00034
+  dt: 2.0e-07
+  checks:
+  - signal: vout
+    mode: waveform
+    t_start: 5.0e-06
+    t_end: 0.00034
+    max_rmse: 0.035
+    min_correlation: 0.99
+- name: enable_startup
+  description: Enable soft-start ramp, active steady state, and shutdown discharge
+  spice_tb: spice/tb_enable_startup.sp
+  rnm_tb: tb/tb_enable_startup.sv
+  signals:
+  - vin
+  - en
+  - vout
+  t_stop: 0.00011
+  dt: 1.0e-07
+  checks:
+  - signal: vout
+    mode: steady_state
+    t_start: 2.0e-06
+    t_end: 8.0e-06
+    max_abs_err: 0.02
+  - signal: vout
+    mode: steady_state
+    t_start: 5.5e-05
+    t_end: 6.8e-05
+    max_abs_err: 0.015
+  - signal: vout
+    mode: waveform
+    t_start: 0.0
+    t_end: 0.00011
+    max_rmse: 0.035
+    min_correlation: 0.99
+- name: line_dropout
+  description: Input supply sweep covering UVLO, dropout tracking, and regulation
+  spice_tb: spice/tb_line_dropout.sp
+  rnm_tb: tb/tb_line_dropout.sv
+  signals:
+  - vin
+  - vout
+  t_stop: 0.00026
+  dt: 2.0e-07
+  checks:
+  - signal: vout
+    mode: waveform
+    t_start: 0.0
+    t_end: 0.00026
+    max_rmse: 0.04
+    min_correlation: 0.99
+- name: load_step
+  description: Load current step transient (light -> rated max -> light)
+  spice_tb: spice/tb_load_step.sp
+  rnm_tb: tb/tb_load_step.sv
+  signals:
+  - vin
+  - vout
+  t_stop: 0.00013
+  dt: 1.0e-07
+  checks:
+  - signal: vout
+    mode: steady_state
+    t_start: 3.0e-05
+    t_end: 3.9e-05
+    max_abs_err: 0.015
+  - signal: vout
+    mode: waveform
+    t_start: 2.5e-05
+    t_end: 0.00013
+    max_rmse: 0.035

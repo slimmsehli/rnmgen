@@ -104,7 +104,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ## Documentation
 
-- [**User & Extensibility Guide**](docs/USER_GUIDE.md) — How to onboard a new analog block, connect any LLM/coding agent, and plug in custom analog or digital simulators via `module.path:ClassName`.
+- [**User & Extensibility Guide**](docs/USER_GUIDE.md) — How to bootstrap a new block (`rnm-flow init`), connect any LLM/coding agent, and plug in custom analog or digital simulators via `module.path:ClassName`.
+- [**Application Note: LDO SV-RNM Walkthrough**](docs/APPNOTE_LDO_RNM.md) — Step-by-step walkthrough turning an analog LDO handoff (`ldo_spec.md` + `ldo.sp`) into a validated SV-RNM model.
 - [**Architecture & Portability Guide**](docs/ARCHITECTURE.md) — System layers, SV-RNM dialect mapping (`real` / `nettype` / `wreal`), and dual-domain AMS comparison metrics.
 
 ---
@@ -124,7 +125,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 │   ├── rnm-refine/SKILL.md
 │   └── rnm-signoff/SKILL.md
 ├── src/rnm_flow/
-│   ├── cli.py                       # Unified CLI (inspect, run-spice, run-rnm, compare, validate)
+│   ├── cli.py                       # Unified CLI (init, inspect, run-spice, run-rnm, compare, validate)
+│   ├── init_flow.py                 # Auto-generates starter flow.yaml from SPICE + spec
 │   ├── config.py                    # flow.yaml loader & dataclasses
 │   ├── spec_parser.py               # PDF/text spec & SPICE netlist parser
 │   ├── waveform.py                  # Canonical waveforms, wrdata/CSV I/O, edge/freq analysis

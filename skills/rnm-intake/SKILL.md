@@ -12,15 +12,22 @@ Build a complete, verified contract between the analog specification, the SPICE 
 
 ## Steps
 
-1. **Inspect the project configuration, spec, and SPICE netlist:**
+1. **Auto-generate a starter `flow.yaml` if one does not already exist:**
+   ```bash
+   PYTHONPATH=src python3 -m rnm_flow init <path/to/block_dir>
+   # Or specify paths explicitly:
+   PYTHONPATH=src python3 -m rnm_flow init --spice <netlist.sp> --spec <spec.pdf|md> --out <flow.yaml>
+   ```
+   Review the auto-generated `flow.yaml` (subcircuit ports, detected archetype, starter tests, and extracted tolerances) and refine any missing test windows or spec-specific checks.
+2. **Inspect the project configuration, spec, and SPICE netlist:**
    ```bash
    PYTHONPATH=src python3 -m rnm_flow inspect <path/to/flow.yaml>
    ```
-2. **Verify simulator availability:**
+3. **Verify simulator availability:**
    ```bash
    PYTHONPATH=src python3 -m rnm_flow list-simulators
    ```
-3. **Extract the modeling contract from the `inspect` JSON output:**
+4. **Extract the modeling contract from the `inspect` JSON output:**
    - **Pin & Domain Mapping**: For each SPICE `.subckt` port, classify it as:
      - Analog input (`RNM_REAL_IN`) — e.g., `vctrl`, `vdd`, `vin`, `vref`
      - Analog output (`RNM_REAL_OUT`) — e.g., `vout`, `v_dac`
